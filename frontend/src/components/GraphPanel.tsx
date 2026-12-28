@@ -88,6 +88,7 @@ export function GraphPanel({
   const [showEdgeLabels, setShowEdgeLabels] = useState(true)
   const [selectedEdgeId, setSelectedEdgeId] = useState<string | null>(null)
   const [hoveredEdgeId, setHoveredEdgeId] = useState<string | null>(null)
+  const [hoveredEdgePos, setHoveredEdgePos] = useState<{ x: number; y: number } | null>(null)
   const [zoom, setZoom] = useState(1)
   const [pan, setPan] = useState({ x: 0, y: 0 })
   const [panning, setPanning] = useState(false)
@@ -99,6 +100,7 @@ export function GraphPanel({
     panY: number
     scale: number
   } | null>(null)
+  const canvasRef = useRef<HTMLDivElement>(null)
   const pointersRef = useRef<Map<number, PointerPoint>>(new Map())
   const pinchRef = useRef<PinchState | null>(null)
   const suppressClickRef = useRef(false)
@@ -184,6 +186,33 @@ export function GraphPanel({
     const target = nodeById.get(endpointId(selectedEdge.target))
     return source && target ? { source, target } : null
   }, [nodeById, selectedEdge])
+
+  const hoveredEdge = useMemo(
+    () => (hoveredEdgeId ? (links.find((link) => link.id === hoveredEdgeId) ?? null) : null),
+    [hoveredEdgeId, links],
+  )
+
+  const hoveredEdgeEndpoints = useMemo(() => {
+    if (!hoveredEdge) {
+      return null
+    }
+    const source = nodeById.get(endpointId(hoveredEdge.source))
+    const target = nodeById.get(endpointId(hoveredEdge.target))
+    return source && target ? { source, target } : null
+  }, [hoveredEdge, nodeById])
+
+  const moveEdgeTooltip = (clientX: number, clientY: number) => {
+    const canvas = canvasRef.current
+    if (!canvas) {
+      return
+    }
+    const rect = canvas.getBoundingClientRect()
+    const halfWidth = Math.min(170, Math.max(80, rect.width / 2 - 8))
+    setHoveredEdgePos({
+      x: Math.min(Math.max(clientX - rect.left, halfWidth), rect.width - halfWidth),
+      y: Math.min(Math.max(clientY - rect.top, 112), Math.max(112, rect.height - 12)),
+    })
+  }
 
   const neighborIds = useMemo(() => {
     const result = new Set<string>()
@@ -504,7 +533,7 @@ export function GraphPanel({
       </div>
 
       <div className="graph-body">
-        <div className={cx('graph-canvas-wrap', panning && 'panning')}>
+        <div ref={canvasRef} className={cx('graph-canvas-wrap', panning && 'panning')}>
           {error ? (
             <div className="graph-state">
               <EmptyState
@@ -591,10 +620,15 @@ export function GraphPanel({
                           x2={target.x ?? 0}
                           y2={target.y ?? 0}
                           className="graph-edge-hit"
-                          onPointerEnter={() => setHoveredEdgeId(link.id)}
-                          onPointerLeave={() =>
+                          onPointerEnter={(event) => {
+                            setHoveredEdgeId(link.id)
+                            moveEdgeTooltip(event.clientX, event.clientY)
+                          }}
+                          onPointerMove={(event) => moveEdgeTooltip(event.clientX, event.clientY)}
+                          onPointerLeave={() => {
                             setHoveredEdgeId((current) => (current === link.id ? null : current))
-                          }
+                            setHoveredEdgePos(null)
+                          }}
                           onClick={(event) => {
                             event.stopPropagation()
                             if (suppressClickRef.current) {
@@ -688,6 +722,27 @@ export function GraphPanel({
                   })}
                 </g>
               </svg>
+
+              {hoveredEdge && hoveredEdgeEndpoints && hoveredEdgePos ? (
+                <div
+                  className="graph-edge-tooltip"
+                  style={{ left: hoveredEdgePos.x, top: hoveredEdgePos.y }}
+                  role="tooltip"
+                >
+                  <div className="graph-edge-tooltip-title">
+                    <span>{hoveredEdgeEndpoints.source.name}</span>
+                    <span className="graph-edge-tooltip-arrow">↔</span>
+                    <span>{hoveredEdgeEndpoints.target.name}</span>
+                  </div>
+                  <div className="graph-edge-tooltip-meta">
+                    共现关系 · 权重 ×{formatNumber(hoveredEdge.weight ?? 1)}
+                  </div>
+                  <div className="graph-edge-tooltip-desc">
+                    {(hoveredEdge.description || '').replace(/\s+/g, ' ').trim() ||
+                      '两个实体在同一文本片段中被共同提及。'}
+                  </div>
+                </div>
+              ) : null}
 
               <div className="graph-overlay graph-overlay-top">
                 <span>

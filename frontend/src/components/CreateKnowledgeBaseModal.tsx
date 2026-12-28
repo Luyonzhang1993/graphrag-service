@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
 import { Loader2, Plus } from 'lucide-react'
 import { api } from '../api/client'
-import type { EngineInfo, KnowledgeBase } from '../api/types'
+import type { KnowledgeBase } from '../api/types'
 import { errorMessage } from '../lib/format'
 import { Modal } from './Modal'
 
@@ -15,8 +15,6 @@ interface CreateKnowledgeBaseModalProps {
 export function CreateKnowledgeBaseModal({ open, onClose, onCreated }: CreateKnowledgeBaseModalProps) {
   const [name, setName] = useState('')
   const [description, setDescription] = useState('')
-  const [engine, setEngine] = useState('')
-  const [engines, setEngines] = useState<EngineInfo[]>([])
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
@@ -26,32 +24,7 @@ export function CreateKnowledgeBaseModal({ open, onClose, onCreated }: CreateKno
     }
     setName('')
     setDescription('')
-    setEngine('llamaindex')
-    setEngines([])
     setError(null)
-    let cancelled = false
-    api
-      .getEngines()
-      .then((items) => {
-        if (cancelled) {
-          return
-        }
-        const available = items.filter((item) => item.creatable !== false && item.name !== 'builtin')
-        setEngines(available)
-        setEngine(
-          available.find((item) => item.is_default)?.name ??
-            available[0]?.name ??
-            'llamaindex',
-        )
-      })
-      .catch(() => {
-        if (!cancelled) {
-          setEngines([])
-        }
-      })
-    return () => {
-      cancelled = true
-    }
   }, [open])
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
@@ -67,7 +40,7 @@ export function CreateKnowledgeBaseModal({ open, onClose, onCreated }: CreateKno
       const knowledgeBase = await api.createKnowledgeBase({
         name: trimmed,
         description: description.trim(),
-        engine: engine || undefined,
+        engine: 'llamaindex',
       })
       onCreated(knowledgeBase)
     } catch (caught) {
@@ -76,8 +49,6 @@ export function CreateKnowledgeBaseModal({ open, onClose, onCreated }: CreateKno
       setSubmitting(false)
     }
   }
-
-  const selectedEngine = engines.find((item) => item.name === engine)
 
   return (
     <Modal
@@ -118,23 +89,6 @@ export function CreateKnowledgeBaseModal({ open, onClose, onCreated }: CreateKno
             maxLength={2000}
             placeholder="这个知识库收录什么内容？帮助团队理解它的用途。"
           />
-        </label>
-
-        <label className="field">
-          <span>RAG 引擎</span>
-          <select value={engine} onChange={(event) => setEngine(event.target.value)}>
-            {engines.length === 0 ? <option value="llamaindex">llamaindex</option> : null}
-            {engines.map((item) => (
-              <option key={item.name} value={item.name}>
-                {item.name}
-                {item.is_default ? '（默认）' : ''}
-              </option>
-            ))}
-          </select>
-          <small>
-            {selectedEngine?.description ??
-              'LlamaIndex 向量检索（DashScope 嵌入 + pgvector）+ Apache AGE 图谱'}
-          </small>
         </label>
 
         {error ? <div className="form-error">{error}</div> : null}
