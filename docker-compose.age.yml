@@ -1,0 +1,25 @@
+name: graphrag-age
+
+services:
+  age:
+    image: apache/age:release_PG17_1.7.0
+    container_name: graphrag-age
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: rag
+      POSTGRES_PASSWORD: rag_password
+      POSTGRES_DB: rag
+    ports:
+      - "5433:5432"
+    volumes:
+      - graphrag_age_data:/var/lib/postgresql/data
+      - ./docker/age/init.sql:/docker-entrypoint-initdb.d/10-age.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rag -d rag"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+volumes:
+  graphrag_age_data:
+    name: graphrag_age_data
