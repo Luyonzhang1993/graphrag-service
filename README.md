@@ -1,4 +1,6 @@
-# GraphRAG Service
+# FileZ知识引擎
+
+> 说明：本项目为实际生产项目的脱敏版本，用于作品集展示与技术交流。
 
 面向 GraphRAG 的文档导入与知识库服务。服务端使用 **Python + FastAPI + Uvicorn**，通过 REST API 完成知识库创建、文档上传/文本导入、异步入库、图谱浏览和检索问答；RAG 引擎通过统一适配层接入，当前已提供 `builtin` 和 `llamaindex` 两种引擎，后续可继续接入 LightRAG、Microsoft GraphRAG、Neo4j GraphRAG 等框架。向量存储使用 **PostgreSQL + pgvector**（未配置时回退本地 `SimpleVectorStore`），图数据库使用 **PostgreSQL + Apache AGE**，原始文档使用 **MinIO 对象存储**。仓库同时包含一个 **React + Vite** 客户端（`frontend/`）。
 

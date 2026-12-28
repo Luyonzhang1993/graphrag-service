@@ -94,7 +94,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app = FastAPI(
         title=settings.app_name,
         version=__version__,
-        description="GraphRAG 文档导入与知识库检索服务",
+        description="FileZ知识引擎 · 文档导入与知识库检索服务",
         debug=settings.debug,
         lifespan=lifespan,
     )

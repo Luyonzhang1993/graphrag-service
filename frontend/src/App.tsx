@@ -130,8 +130,8 @@ function App() {
 
   useEffect(() => {
     document.title = selectedKnowledgeBase
-      ? `${selectedKnowledgeBase.name} · GraphRAG`
-      : 'GraphRAG · 知识工作台'
+      ? `${selectedKnowledgeBase.name} · FileZ知识引擎`
+      : 'FileZ知识引擎'
   }, [selectedKnowledgeBase])
 
   const changeTab = (tab: AppTab) => {

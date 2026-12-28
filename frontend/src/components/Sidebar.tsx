@@ -48,7 +48,7 @@ export function Sidebar({
           <Network size={20} />
         </div>
         <div className="brand-copy">
-          <span className="brand-name">GraphRAG</span>
+          <span className="brand-name">FileZ知识引擎</span>
           <span className="brand-sub">AI KNOWLEDGE ENGINE</span>
         </div>
       </div>

@@ -17,7 +17,7 @@ class Settings(BaseSettings):
     )
 
     # 服务
-    app_name: str = "GraphRAG Service"
+    app_name: str = "FileZ知识引擎"
     environment: str = "development"
     debug: bool = False
     host: str = "127.0.0.1"

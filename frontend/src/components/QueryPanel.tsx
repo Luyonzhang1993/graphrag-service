@@ -204,7 +204,7 @@ export function QueryPanel({
                   </div>
                   <div className="assistant-body">
                     <div className="assistant-meta">
-                      <span className="assistant-name">{message.engine ?? 'GraphRAG'}</span>
+                      <span className="assistant-name">{message.engine ?? 'FileZ知识引擎'}</span>
                       {message.mode ? (
                         <span className="meta-pill">{QUALITY_MODE_LABELS[message.mode]}</span>
                       ) : null}
