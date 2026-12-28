@@ -23,7 +23,7 @@ const TAB_VALUES: AppTab[] = ['overview', 'documents', 'query', 'graph']
 
 function tabFromHash(): AppTab {
   const hash = window.location.hash.replace('#', '')
-  return TAB_VALUES.includes(hash as AppTab) ? (hash as AppTab) : 'graph'
+  return TAB_VALUES.includes(hash as AppTab) ? (hash as AppTab) : 'overview'
 }
 
 function storedKnowledgeBaseId(): string | null {
@@ -153,7 +153,7 @@ function App() {
 
   const handleSelectKnowledgeBase = (id: string) => {
     setSelectedId(id)
-    setActiveTab('graph')
+    setActiveTab('overview')
     setGraphFocus(null)
   }
 
@@ -163,7 +163,7 @@ function App() {
     setKnowledgeBases((current) =>
       current.some((item) => item.id === knowledgeBase.id) ? current : [knowledgeBase, ...current],
     )
-    setActiveTab('graph')
+    setActiveTab('overview')
     setGraphFocus(null)
     notify('success', `知识库「${knowledgeBase.name}」已创建`)
     void loadKnowledgeBases(true)

@@ -267,12 +267,6 @@ export function OverviewPanel({
                   </div>
                 </div>
               ) : null}
-              {data?.ageStats &&
-              (knowledgeBase.engine === 'builtin' || knowledgeBase.engine === 'llamaindex') ? (
-                <p className="age-note">
-                  当前 {knowledgeBase.engine} 引擎的图谱暂存于 SQLite，尚未同步到 AGE。
-                </p>
-              ) : null}
             </div>
           </div>
 
