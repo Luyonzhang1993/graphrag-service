@@ -20,7 +20,7 @@ export default defineConfig(({ mode }) => {
     preview: {
       host: '0.0.0.0',
       port: 4173,
-      allowedHosts: ['.trycloudflare.com'],
+      allowedHosts: ['.trycloudflare.com', 'rag.luyon.cloud'],
       proxy: {
         '/api': { target, changeOrigin: true },
         '/healthz': { target, changeOrigin: true },
