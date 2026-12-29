@@ -4472,3 +4472,13 @@ html { scroll-behavior: smooth; }
 .modal { border-radius: 20px; }
 .toast { border-radius: 12px; }
 .toast.success { border-left-color: #34d399; }
+
+/* Nested graph-database card: give the inner border breathing room */
+.age-card {
+  padding: 15px 16px;
+  border-radius: 14px;
+}
+.age-card .age-badge { gap: 9px; }
+.age-meta strong,
+.age-counts strong { font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.age-counts div { border: 1px solid rgba(148, 163, 184, 0.08); }
