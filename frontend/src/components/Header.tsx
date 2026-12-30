@@ -14,6 +14,7 @@ import {
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import type { KnowledgeBase, ReadyResponse } from '../api/types'
+import { engineDisplayName } from '../lib/constants'
 import type { AppTab } from '../lib/constants'
 import { cx, formatDateTime } from '../lib/format'
 
@@ -106,7 +107,7 @@ export function Header({
             <h1>{knowledgeBase.name}</h1>
             <span className="engine-tag">
               <Database size={13} />
-              {knowledgeBase.engine}
+              {engineDisplayName(knowledgeBase.engine)}
             </span>
           </div>
           <p className="kb-description">

@@ -42,10 +42,10 @@ export function SettingsModal({ open, ready, onClose, notify }: SettingsModalPro
     setTesting(true)
     setTestResult(null)
     try {
-      const result = await api.getReady()
+      await api.getReady()
       setTestResult({
         ok: true,
-        message: `服务就绪 · 引擎 ${result.engine.engine} · ${result.age ? `AGE ${result.age.age_version ?? ''}` : '图数据库未启用'}`,
+        message: '服务就绪 · 核心服务运行正常',
       })
     } catch (caught) {
       setTestResult({ ok: false, message: errorMessage(caught) })
@@ -92,11 +92,11 @@ export function SettingsModal({ open, ready, onClose, notify }: SettingsModalPro
             <Database size={17} />
           </span>
           <div className="settings-copy">
-            <strong>图数据库</strong>
+            <strong>知识图谱服务</strong>
             <span>
               {ready?.age
-                ? `Apache AGE ${ready.age.age_version ?? ''} · PostgreSQL ${ready.age.postgres_version ?? ''}`
-                : '未配置 Apache AGE'}
+                ? '知识图谱服务运行正常'
+                : '知识图谱服务未启用'}
             </span>
           </div>
           <span className={cx('settings-status', ready?.age?.status === 'ok' ? 'ok' : 'off')}>
@@ -109,11 +109,11 @@ export function SettingsModal({ open, ready, onClose, notify }: SettingsModalPro
             <HardDrive size={17} />
           </span>
           <div className="settings-copy">
-            <strong>对象存储</strong>
+            <strong>文档存储</strong>
             <span>
               {ready?.storage
-                ? `${ready.storage.backend === 'minio' ? 'MinIO' : '本地'}${ready.storage.bucket ? ` · ${ready.storage.bucket}` : ready.storage.root ? ` · ${ready.storage.root}` : ''}`
-                : '未配置对象存储'}
+                ? '文档存储服务运行正常'
+                : '文档存储服务未启用'}
             </span>
           </div>
           <span className={cx('settings-status', ready?.storage?.status === 'ok' ? 'ok' : 'off')}>
@@ -133,7 +133,7 @@ export function SettingsModal({ open, ready, onClose, notify }: SettingsModalPro
             placeholder="未启用鉴权时留空"
             autoComplete="off"
           />
-          <small>后端设置 RAG_API_KEY 后需要填写，请求会通过 X-API-Key 头发送。</small>
+          <small>如服务端开启了访问鉴权，请填写访问密钥。</small>
         </label>
 
         {testResult ? (

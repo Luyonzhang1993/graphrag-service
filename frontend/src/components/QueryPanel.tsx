@@ -204,7 +204,7 @@ export function QueryPanel({
                   </div>
                   <div className="assistant-body">
                     <div className="assistant-meta">
-                      <span className="assistant-name">{message.engine ?? 'FileZ知识引擎'}</span>
+                      <span className="assistant-name">FileZ知识引擎</span>
                       {message.mode ? (
                         <span className="meta-pill">{QUALITY_MODE_LABELS[message.mode]}</span>
                       ) : null}
@@ -375,7 +375,7 @@ export function QueryPanel({
           </div>
         </form>
         <p className="composer-hint">
-          Enter 发送 · Shift + Enter 换行 · 当前引擎 {knowledgeBase.engine}
+          Enter 发送 · Shift + Enter 换行 · 智能检索已就绪
         </p>
       </div>
     </section>

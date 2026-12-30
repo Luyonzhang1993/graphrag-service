@@ -19,6 +19,7 @@ import type {
   StatsResponse,
 } from '../api/types'
 import type { Notify } from '../hooks/useToasts'
+import { engineDisplayName } from '../lib/constants'
 import type { AppTab } from '../lib/constants'
 import {
   cx,
@@ -139,7 +140,7 @@ export function OverviewPanel({
             </div>
             <span className="engine-tag">
               <Database size={13} />
-              {knowledgeBase.engine}
+              {engineDisplayName(knowledgeBase.engine)}
             </span>
           </div>
 
@@ -239,21 +240,21 @@ export function OverviewPanel({
         <aside className="overview-side">
           <div className="panel">
             <div className="panel-head small">
-              <h3>图数据库</h3>
+              <h3>知识图谱</h3>
               <span className={cx('status-dot', ageReady && 'online')} />
             </div>
             <div className="age-card">
               <div className="age-badge">
                 <Database size={18} />
-                <span>Apache AGE</span>
+                <span>知识图谱服务</span>
               </div>
               {ready?.age ? (
                 <div className="age-meta">
-                  <strong>{ready.age.age_version ?? '—'}</strong>
-                  <span>PostgreSQL {ready.age.postgres_version ?? ''}</span>
+                  <strong>{ageReady ? '运行中' : '待检查'}</strong>
+                  <span>实体与关系网络已就绪</span>
                 </div>
               ) : (
-                <p className="muted">未启用图数据库，或连接信息不可用。</p>
+                <p className="muted">知识图谱服务未启用，或连接信息不可用。</p>
               )}
               {data?.ageStats ? (
                 <div className="age-counts">
@@ -276,33 +277,27 @@ export function OverviewPanel({
             </div>
             <div className="service-list">
               <div>
-                <span>数据库</span>
+                <span>核心数据</span>
                 <span className={cx('service-state', ready?.database === 'ok' && 'ok')}>
                   {ready?.database === 'ok' ? '正常' : '异常'}
                 </span>
               </div>
               <div>
-                <span>RAG 引擎</span>
+                <span>智能检索</span>
                 <span className={cx('service-state', ready?.engine?.status === 'ok' && 'ok')}>
-                  {ready?.engine?.status === 'ok' ? ready.engine.engine : '异常'}
+                  {ready?.engine?.status === 'ok' ? '正常' : '异常'}
                 </span>
               </div>
               <div>
-                <span>Apache AGE</span>
+                <span>知识图谱</span>
                 <span className={cx('service-state', ageReady && 'ok')}>
                   {ageReady ? '正常' : ready?.age ? '异常' : '未启用'}
                 </span>
               </div>
               <div>
-                <span>对象存储</span>
+                <span>文档存储</span>
                 <span className={cx('service-state', storageReady && 'ok')}>
-                  {storageReady
-                    ? ready?.storage?.backend === 'minio'
-                      ? 'MinIO'
-                      : '本地'
-                    : ready?.storage
-                      ? '异常'
-                      : '未启用'}
+                  {storageReady ? '正常' : ready?.storage ? '异常' : '未启用'}
                 </span>
               </div>
             </div>

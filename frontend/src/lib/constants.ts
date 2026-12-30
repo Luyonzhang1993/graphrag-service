@@ -88,3 +88,12 @@ export const SUGGESTED_QUESTIONS = [
   '有哪些关键结论或重要事实？',
 ]
 
+const ENGINE_DISPLAY_LABELS: Record<string, string> = {
+  llamaindex: '智能增强',
+  builtin: '基础模式',
+}
+
+export function engineDisplayName(engine: string): string {
+  return ENGINE_DISPLAY_LABELS[engine] ?? '智能检索'
+}
+

@@ -1,5 +1,6 @@
 import { ChevronRight, Network, Plus, Settings } from 'lucide-react'
 import type { KnowledgeBase, ReadyResponse } from '../api/types'
+import { engineDisplayName } from '../lib/constants'
 import { cx, monogram } from '../lib/format'
 
 interface SidebarProps {
@@ -37,7 +38,7 @@ export function Sidebar({
     statusTone = 'offline'
   } else if (ready) {
     statusLabel = ready.status === 'ready' ? '服务在线' : '服务未就绪'
-    statusDetail = ready.age ? `Apache AGE ${ready.age.age_version ?? ''}` : '图数据库未启用'
+    statusDetail = ready.age?.status === 'ok' ? '知识图谱服务运行正常' : '知识图谱服务未启用'
     statusTone = ready.status === 'ready' ? 'online' : 'offline'
   }
 
@@ -89,7 +90,7 @@ export function Sidebar({
                     {knowledgeBase.name}
                   </span>
                   <span className="kb-item-meta">
-                    {knowledgeBase.document_count} 篇文档 · {knowledgeBase.engine}
+                    {knowledgeBase.document_count} 篇文档 · {engineDisplayName(knowledgeBase.engine)}
                   </span>
                 </span>
                 {knowledgeBase.id === selectedId ? <ChevronRight size={16} className="kb-item-arrow" /> : null}
