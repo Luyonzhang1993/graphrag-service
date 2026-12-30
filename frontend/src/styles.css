@@ -4482,3 +4482,20 @@ html { scroll-behavior: smooth; }
 .age-meta strong,
 .age-counts strong { font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
 .age-counts div { border: 1px solid rgba(148, 163, 184, 0.08); }
+
+/* Mobile overflow hardening */
+.main { overflow-x: hidden; }
+.overview-panel, .overview-grid, .overview-main, .overview-side, .quick-actions, .quick-action { min-width: 0; }
+@media (max-width: 1180px) {
+  .overview-grid { grid-template-columns: minmax(0, 1fr); }
+  .overview-main, .overview-side { min-width: 0; }
+}
+@media (max-width: 960px) {
+  .overview-side { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 540px) {
+  .overview-rows { grid-template-columns: 1fr; gap: 10px; }
+  .panel-head { flex-wrap: wrap; }
+  .quick-action > span:not(.quick-action-icon) { min-width: 0; }
+  .quick-action em { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
